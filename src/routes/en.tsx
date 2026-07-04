@@ -15,21 +15,21 @@ export const Route = createFileRoute("/en")({
         { property: "og:locale", content: "en_US" },
       ],
       links: [
-        { rel: "canonical", href: "https://www.telerad-global.com/en" },
+        { rel: "canonical", href: "https://telerad-global.netlify.app/en" },
         {
           rel: "alternate",
           hrefLang: "ar",
-          href: "https://www.telerad-global.com/ar",
+          href: "https://telerad-global.netlify.app/ar",
         },
         {
           rel: "alternate",
           hrefLang: "en",
-          href: "https://www.telerad-global.com/en",
+          href: "https://telerad-global.netlify.app/en",
         },
         {
           rel: "alternate",
           hrefLang: "x-default",
-          href: "https://www.telerad-global.com/ar",
+          href: "https://telerad-global.netlify.app/ar",
         },
       ],
     }
