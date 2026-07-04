@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 import MarketingPage from "../components/MarketingPage"
-import { translations } from "../../private/translations"
+import { translations } from "@/lib/translations"
 
 export const Route = createFileRoute("/ar")({
   head: () => {
