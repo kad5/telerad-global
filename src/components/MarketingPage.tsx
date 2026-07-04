@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, Suspense } from "react"
 import { translations } from "@/lib/translations"
 
 import Header from "./Header"
@@ -61,10 +61,16 @@ export default function MarketingPage({ lang }: MarketingPageProps) {
       </div>
       <Header lang={lang} t={t} />
       <Hero t={t} isRtl={isRtl} contacts={contacts} />
-      <Stats t={t} isRtl={isRtl} />
+      <Suspense>
+        <Stats t={t} isRtl={isRtl} />
+      </Suspense>
       <Services t={t} isRtl={isRtl} />
-      <Calculator t={t} isRtl={isRtl} />
-      <Testimonials t={t} lang={lang} />
+      <Suspense>
+        <Calculator t={t} isRtl={isRtl} />
+      </Suspense>
+      <Suspense>
+        <Testimonials t={t} lang={lang} />
+      </Suspense>
       <section className="border-b border-slate-100 bg-slate-50 py-16 sm:py-24">
         <div className="relative h-full w-full bg-white"></div>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
