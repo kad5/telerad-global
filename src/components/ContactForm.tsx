@@ -1,38 +1,25 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { CheckCircle2, MessageSquare, Send, ShieldCheck } from "lucide-react"
 import type { TranslationSet } from "@/lib/translations"
 import { buildWhatsAppLink } from "@/lib/whatsapp"
 
-type UserType = "hospital" | "patient" | "other"
+type UserType = "hospital" | "other"
 
 interface ContactFormProps {
   t: TranslationSet
   isRtl: boolean
-  // Hero/ServiceTabs CTAs preset this from outside; the radio buttons below
-  // still let the visitor change it freely once they're on the form.
-  requestedUserType: "hospital" | "patient"
 }
 
-export default function ContactForm({
-  t,
-  isRtl,
-  requestedUserType,
-}: ContactFormProps) {
+export default function ContactForm({ t, isRtl }: ContactFormProps) {
   const [contactForm, setContactForm] = useState({
     name: "",
     email: "",
     phone: "",
     message: "",
-    userType: requestedUserType as UserType,
+    userType: "hospital" as UserType,
   })
   const [contactSubmitting, setContactSubmitting] = useState(false)
   const [contactSuccess, setContactSuccess] = useState(false)
-
-  // Sync only when an outside CTA changes the requested type — doesn't
-  // fight the visitor's own radio-button choice afterward.
-  useEffect(() => {
-    setContactForm((prev) => ({ ...prev, userType: requestedUserType }))
-  }, [requestedUserType])
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -45,7 +32,6 @@ export default function ContactForm({
       return
     }
     setContactSubmitting(true)
-    // Simulate API call
     setTimeout(() => {
       setContactSubmitting(false)
       setContactSuccess(true)
@@ -58,11 +44,9 @@ export default function ContactForm({
       : `Hello, my name is ${contactForm.name || ""} and I just submitted an inquiry on your website. My phone: ${contactForm.phone || ""}.`
   )
 
-  /* Left side: Interactive Lead Inquiry / Pricing Form */
-
   return (
-    <div id="contact" className="scroll-mt-18 lg:col-span-6">
-      <div className="space-y-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-xl sm:p-10">
+    <div id="contact" className="scroll-mt-28 lg:col-span-6">
+      <div className="h-full space-y-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-xl sm:p-10">
         <div className="space-y-2">
           <h3 className="text-xl leading-none font-extrabold tracking-tight text-slate-900 sm:text-2xl">
             {t.contactForm.sectionTitle}
@@ -118,12 +102,12 @@ export default function ContactForm({
           </div>
         ) : (
           <form onSubmit={handleContactSubmit} className="space-y-4 text-start">
-            {/* User classification for smart lead routing */}
+            {/* User type selector */}
             <div className="space-y-1.5">
               <label className="block text-xs font-bold text-slate-700">
                 {t.contactForm.iAmA}
               </label>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() =>
@@ -138,20 +122,7 @@ export default function ContactForm({
                       : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
                   }`}
                 >
-                  {t.contactForm.hospitalOption.split(" / ")[0]}
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setContactForm((prev) => ({ ...prev, userType: "patient" }))
-                  }
-                  className={`rounded-lg border px-2.5 py-2 text-center text-xs font-bold transition-all ${
-                    contactForm.userType === "patient"
-                      ? "border-brand-500 bg-brand-600 text-white shadow-sm"
-                      : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
-                  }`}
-                >
-                  {isRtl ? "مريض/فرد" : "Patient"}
+                  {isRtl ? "مستشفى / مركز أشعة" : "Hospital / Radiology Center"}
                 </button>
                 <button
                   type="button"
@@ -232,7 +203,7 @@ export default function ContactForm({
                 {t.contactForm.message}
               </label>
               <textarea
-                rows={3}
+                rows={7}
                 value={contactForm.message}
                 onChange={(e) =>
                   setContactForm((prev) => ({

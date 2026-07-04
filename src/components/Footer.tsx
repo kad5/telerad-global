@@ -1,12 +1,14 @@
-import { Activity, Phone, Mail } from "lucide-react"
+import { Phone, Mail, BrainCircuit } from "lucide-react"
 import type { TranslationSet } from "@/lib/translations"
+import type { ContactsType } from "./MarketingPage"
 
 interface FooterProps {
   t: TranslationSet
   isRtl: boolean
+  contacts: ContactsType
 }
 
-export default function Footer({ t, isRtl }: FooterProps) {
+export default function Footer({ t, isRtl, contacts }: FooterProps) {
   return (
     <footer className="bg-slate-900 py-12 text-start text-slate-400 md:py-16">
       <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
@@ -14,7 +16,7 @@ export default function Footer({ t, isRtl }: FooterProps) {
           <div className="space-y-4 md:col-span-5">
             <a href="#" className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-white shadow-md">
-                <Activity className="h-5.5 w-5.5 text-white" />
+                <BrainCircuit className="h-5.5 w-5.5 text-white" />
               </div>
               <div>
                 <span className="block text-lg leading-none font-bold tracking-tight text-white">
@@ -32,7 +34,7 @@ export default function Footer({ t, isRtl }: FooterProps) {
             </p>
             <div className="flex gap-4 pt-2">
               <a
-                href="tel:+201008125634"
+                href={`tel:${contacts.telEg}`}
                 className="transition-colors hover:text-white"
                 title="Call Operations"
               >
@@ -104,7 +106,14 @@ export default function Footer({ t, isRtl }: FooterProps) {
               {[
                 "🇪🇬 Egypt",
                 "🇸🇦 Saudi Arabia",
+                "🇾🇪 Yemen",
                 "🇦🇪 UAE",
+                "🇶🇦 Qatar",
+                "🇰🇼 Kuwait",
+                "🇴🇲 Oman",
+                "🇧🇭 Bahrain",
+                "🇸🇩 Sudan",
+                "🇵🇸 Palestine",
                 "🇮🇶 Iraq",
                 "🇱🇾 Libya",
                 "🇸🇴 Somalia",

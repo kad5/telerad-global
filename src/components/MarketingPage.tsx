@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 import { translations } from "@/lib/translations"
 
 import Header from "./Header"
 import Hero from "./Hero"
 import Stats from "./Stats"
-import ServiceTabs from "./ServiceTabs"
+import Services from "./Services"
 import Calculator from "./Calculator"
 import Testimonials from "./Testimonials"
 import ContactForm from "./ContactForm"
@@ -18,14 +18,26 @@ interface MarketingPageProps {
   lang: "ar" | "en"
 }
 
+const contacts = {
+  telEg: "+201012345678",
+  telAb: "+201012345678",
+  email: "",
+  telegram: "https://t.me/TeleRadGlobalSupport",
+  facebook: "https://facebook.com/TeleRadGlobal",
+}
+
+export interface ContactsType {
+  telEg: string
+  telAb: string
+  email: string
+  telegram: string
+  facebook: string
+}
+
 export default function MarketingPage({ lang }: MarketingPageProps) {
   const t = translations[lang]
   const isRtl = lang === "ar"
   const fontClass = isRtl ? "font-cairo" : "font-sans"
-
-  const [requestedUserType, setRequestedUserType] = useState<
-    "hospital" | "patient"
-  >("hospital")
 
   useEffect(() => {
     // __root.tsx already sets dir/lang server-side from the route; this is
@@ -47,35 +59,24 @@ export default function MarketingPage({ lang }: MarketingPageProps) {
             : "Premium 24/7 Teleradiology coverage serving the Middle East and Africa"}
         </span>
       </div>
-
       <Header lang={lang} t={t} />
-      <Hero t={t} isRtl={isRtl} onSelectUserType={setRequestedUserType} />
+      <Hero t={t} isRtl={isRtl} contacts={contacts} />
       <Stats t={t} isRtl={isRtl} />
-      <ServiceTabs
-        t={t}
-        isRtl={isRtl}
-        onSelectUserType={setRequestedUserType}
-      />
+      <Services t={t} isRtl={isRtl} />
       <Calculator t={t} isRtl={isRtl} />
-      <Testimonials t={t} />
-
-      {/* Contact + Career forms sit side by side in one section/grid */}
+      <Testimonials t={t} lang={lang} />
       <section className="border-b border-slate-100 bg-slate-50 py-16 sm:py-24">
+        <div className="relative h-full w-full bg-white"></div>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-            <ContactForm
-              t={t}
-              isRtl={isRtl}
-              requestedUserType={requestedUserType}
-            />
+            <ContactForm t={t} isRtl={isRtl} />
             <CareerForm t={t} isRtl={isRtl} />
           </div>
         </div>
       </section>
-
-      <ContactInfoCards t={t} isRtl={isRtl} />
+      <ContactInfoCards t={t} isRtl={isRtl} contacts={contacts} />
       <FaqAccordion t={t} />
-      <Footer t={t} isRtl={isRtl} />
+      <Footer t={t} isRtl={isRtl} contacts={contacts} />
       <WhatsAppWidget isRtl={isRtl} />
     </div>
   )

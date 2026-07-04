@@ -4,6 +4,7 @@ import {
   createRootRoute,
   useRouterState,
   Outlet,
+  Link,
 } from "@tanstack/react-router"
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
 import { TanStackDevtools } from "@tanstack/react-devtools"
@@ -29,14 +30,33 @@ export const Route = createRootRoute({
         rel: "stylesheet",
         href: appCss,
       },
+      {
+        rel: "icon",
+        type: "image/svg+xml",
+        href: "/favicon.svg",
+      },
     ],
   }),
-  notFoundComponent: () => (
-    <main className="container mx-auto p-4 pt-16">
-      <h1>404</h1>
-      <p>The requested page could not be found.</p>
-    </main>
-  ),
+  notFoundComponent: () => {
+    const pathname = useRouterState({ select: (s) => s.location.pathname })
+    const isArabic = pathname.startsWith("/ar")
+    return (
+      <main className="container mx-auto flex h-screen w-full flex-col items-center justify-center p-4 pt-16">
+        <h1 className="text-7xl font-extrabold text-muted-foreground">404</h1>
+        <p className="mb-12 text-2xl tracking-widest">
+          {isArabic
+            ? "الصفحة المطلوبة غير موجودة"
+            : "The requested page could not be found."}
+        </p>
+        <Link
+          className="mb-12 underline-offset-8 transition-all hover:font-bold hover:underline"
+          to={isArabic ? "/ar" : "/en"}
+        >
+          {isArabic ? "العودة للصفحة الرئيسية" : "Back to homepage"}
+        </Link>
+      </main>
+    )
+  },
   shellComponent: RootDocument,
 })
 

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 import MarketingPage from "../components/MarketingPage"
-import { translations } from "@/lib/translations"
+import { translations } from "../../private/translations"
 
 export const Route = createFileRoute("/ar")({
   head: () => {
@@ -15,23 +15,21 @@ export const Route = createFileRoute("/ar")({
         { property: "og:locale", content: "ar_EG" },
       ],
       links: [
-        { rel: "canonical", href: "https://www.YOUR_DOMAIN.com/ar" },
-        // hreflang alternates tell Google these two URLs are the same page
-        // in different languages, not duplicate content
+        { rel: "canonical", href: "https://www.telerad-global.com/ar" },
         {
           rel: "alternate",
           hrefLang: "ar",
-          href: "https://www.YOUR_DOMAIN.com/ar",
+          href: "https://www.telerad-global.com/ar",
         },
         {
           rel: "alternate",
           hrefLang: "en",
-          href: "https://www.YOUR_DOMAIN.com/en",
+          href: "https://www.telerad-global.com/en",
         },
         {
           rel: "alternate",
           hrefLang: "x-default",
-          href: "https://www.YOUR_DOMAIN.com/ar",
+          href: "https://www.telerad-global.com/ar",
         },
       ],
     }

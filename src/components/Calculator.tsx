@@ -8,38 +8,32 @@ interface CalculatorProps {
   isRtl: boolean
 }
 
-// Time saved per scan, in hours (manual reporting workload this replaces)
-const TIME_PER_SCAN = {
-  mri: 0.65, // MRI reporting is complex (~40 mins of manual work, dictating, editing)
-  ct: 0.45, // CT reporting takes ~27 mins
-  xray: 0.15, // X-ray / ultrasound takes ~9 mins
-} as const
+const CIRC = 2 * Math.PI * 72 // circumference at r=72
 
 export default function Calculator({ t, isRtl }: CalculatorProps) {
-  const [scanType, setScanType] = useState<"mri" | "ct" | "xray">("mri")
-  const [scanVolume, setScanVolume] = useState<number>(350)
+  const [hours, setHours] = useState(10)
+  const [volume, setVolume] = useState(40)
 
-  const calculatedTimeSaved = Math.round(scanVolume * TIME_PER_SCAN[scanType])
-  // Capacity boost: equivalent to ~40% more caseload securely via optimized workflows
-  const calculatedCapacityBoost = Math.round(scanVolume * 0.45)
-  const timePerScan = TIME_PER_SCAN
+  const anchor = Math.max(0, Math.min(95, (1 - 8 / hours) * 100))
+  const anchorEnd = anchor > 16 ? anchor : 10 + hours * 0.8
+  const savePct = anchorEnd + volume / 8
+
+  const volPct = Math.max(8, (25 - hours) * 3)
+
+  const sDash = (savePct / 100) * CIRC
+  const vDash = (volPct / 100) * CIRC
+  const offset = -(CIRC / 4) // start arcs at 12 o'clock
 
   const calculatorWhatsAppLink = buildWhatsAppLink(
     isRtl
-      ? `مرحباً، قمت باستخدام حاسبة التوفير لمركزنا بحجم فحص شهري يبلغ ${scanVolume} فحص لـ ${
-          scanType === "mri"
-            ? "الرنين المغناطيسي"
-            : scanType === "ct"
-              ? "الأشعة المقطعية"
-              : "الأشعة العادية"
-        }. أود الحصول على باقة أسعار مخصصة لمركزنا.`
-      : `Hello, I used the savings calculator for our center with a monthly volume of ${scanVolume} ${scanType.toUpperCase()} scans. I would like to get a custom pricing package.`
+      ? `مرحباً، قمت باستخدام حاسبة التوفير لمركزنا بحجم فحوصات شهري يبلغ ${volume} فحص. أود الحصول على باقة أسعار مخصصة لمركزنا.`
+      : `Hello, I used the savings calculator for our center with a monthly volume of ${volume} scans. I would like to get a custom pricing package.`
   )
 
   return (
     <section
       id="calculator"
-      className="relative scroll-mt-18 overflow-hidden border-b border-brand-950 bg-slate-900 py-16 text-white sm:py-20"
+      className="relative scroll-mt-12 overflow-hidden border-b border-brand-950 bg-slate-900 py-16 text-white sm:py-20"
     >
       {/* Abstract grids for tech feeling */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px] opacity-5"></div>
@@ -60,70 +54,63 @@ export default function Calculator({ t, isRtl }: CalculatorProps) {
 
         <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-12">
           {/* Input Controls */}
-          <div className="bg-slate-850 border-slate-850 space-y-6 rounded-2xl border p-6 sm:p-8 lg:col-span-6">
-            {/* Scan Type selector */}
-            <div className="space-y-3">
-              <label className="block text-xs font-bold text-slate-300 sm:text-sm">
-                {t.calculator.scanType}
-              </label>
-              <div className="grid grid-cols-3 gap-2">
-                <button
-                  onClick={() => setScanType("mri")}
-                  className={`rounded-lg border px-3 py-2 text-center text-xs font-bold transition-all ${
-                    scanType === "mri"
-                      ? "border-brand-500 bg-brand-600 text-white shadow-sm"
-                      : "border-slate-800 bg-slate-900 text-slate-400 hover:bg-slate-800"
-                  }`}
-                >
-                  {t.calculator.mri}
-                </button>
-                <button
-                  onClick={() => setScanType("ct")}
-                  className={`rounded-lg border px-3 py-2 text-center text-xs font-bold transition-all ${
-                    scanType === "ct"
-                      ? "border-brand-500 bg-brand-600 text-white shadow-sm"
-                      : "border-slate-800 bg-slate-900 text-slate-400 hover:bg-slate-800"
-                  }`}
-                >
-                  {t.calculator.ct}
-                </button>
-                <button
-                  onClick={() => setScanType("xray")}
-                  className={`rounded-lg border px-3 py-2 text-center text-xs font-bold transition-all ${
-                    scanType === "xray"
-                      ? "border-brand-500 bg-brand-600 text-white shadow-sm"
-                      : "border-slate-800 bg-slate-900 text-slate-400 hover:bg-slate-800"
-                  }`}
-                >
-                  {t.calculator.xray}
-                </button>
-              </div>
-            </div>
-
+          <div className="bg-slate-850 space-y-6 rounded-2xl border border-slate-700 p-6 sm:p-8 lg:col-span-6">
             {/* Slider Input for volume */}
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-slate-300 sm:text-sm">
-                  {t.calculator.monthlyVolume}
-                </label>
-                <span className="rounded-md border border-slate-800 bg-slate-900 px-3 py-1 font-mono text-base font-black text-emerald-400 sm:text-lg">
-                  {scanVolume} {t.calculator.scansMonth}
-                </span>
-              </div>
-              <input
-                type="range"
-                min="50"
-                max="1500"
-                step="50"
-                value={scanVolume}
-                onChange={(e) => setScanVolume(Number(e.target.value))}
-                className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-900 accent-brand-500"
-              />
-              <div className="flex justify-between font-mono text-[10px] text-slate-500">
-                <span>50</span>
-                <span>500</span>
-                <span>1000</span>
-                <span>1500</span>
+            <p className="pb-4 text-center">
+              {isRtl
+                ? "إختر معايير العمل الحالية لديك لحساب التوفير"
+                : "Use the sliders below to calculate your potential gains"}
+            </p>
+            <div>
+              <div className="grid gap-4">
+                <div>
+                  <div className="mb-2 flex items-baseline justify-between">
+                    <label className="text-sm text-slate-300">
+                      {t.calculator.hoursLabel}
+                    </label>
+                    <span className="font-mono text-sm font-bold text-slate-300">
+                      {hours}
+                      {isRtl ? " ساعة" : hours === 1 ? " hr" : " hrs"}
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={1}
+                    max={24}
+                    step={1}
+                    value={hours}
+                    onChange={(e) => setHours(+e.target.value)}
+                    className="w-full cursor-pointer"
+                  />
+                  <div className="mt-1 flex justify-between text-[10px] text-slate-400">
+                    <span>{isRtl ? "١ ساعة" : "1 hr"}</span>
+                    <span>{isRtl ? "٢٤ ساعة" : "24 hrs"}</span>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="mb-2 flex items-baseline justify-between">
+                    <label className="text-sm text-slate-300">
+                      {t.calculator.volumeLabel}
+                    </label>
+                    <span className="font-mono text-sm font-bold text-slate-300">
+                      {volume} {isRtl ? "حالة / يوم" : "studies / day"}
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={5}
+                    max={100}
+                    step={5}
+                    value={volume}
+                    onChange={(e) => setVolume(+e.target.value)}
+                    className="w-full cursor-pointer"
+                  />
+                  <div className="mt-1 flex justify-between text-[10px] text-slate-400">
+                    <span>5</span>
+                    <span>100</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -133,38 +120,136 @@ export default function Calculator({ t, isRtl }: CalculatorProps) {
               </span>
               <p className="leading-relaxed">
                 {isRtl
-                  ? `يعتمد الحساب على تقييم زمني واقعي يتضمن: ${timePerScan[scanType] * 60} دقيقة لكل حالة تشمل ربط الصور الطبية، قراءتها الاستقصائية، الإملاء الصوتي، تحرير وطباعة التقارير، والتدقيق الطبي المزدوج.`
-                  : `Calculation maps typical workflow overhead: ${timePerScan[scanType] * 60} mins per scan which covers PACS syncing, consultant dictation, transcription, formatting, and second-read QA auditing.`}
+                  ? `يعتمد الحساب على تقييم زمني واقعي يتضمن: ${1 * 40} دقيقة لكل حالة تشمل ربط الصور الطبية، قراءتها الاستقصائية، الإملاء الصوتي، تحرير وطباعة التقارير، والتدقيق الطبي المزدوج.`
+                  : `Calculation maps typical workflow overhead: ${1 * 40} mins per scan which covers PACS syncing, consultant dictation, transcription, formatting, and second-read QA auditing.`}
               </p>
             </div>
           </div>
 
           {/* Calculated Output Display */}
           <div className="space-y-6 lg:col-span-6">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="bg-slate-850 group relative overflow-hidden rounded-2xl border border-slate-800 p-6">
-                <div className="absolute top-0 right-0 h-24 w-24 rounded-full bg-brand-500/5 blur-xl"></div>
-                <span className="block text-xs font-bold tracking-widest text-slate-400 uppercase">
-                  {t.calculator.timeSaved}
-                </span>
-                <span className="text-brand-400 my-2 block font-mono text-4xl font-black tracking-tight sm:text-5xl">
-                  {calculatedTimeSaved} hrs
-                </span>
-                <p className="text-xs leading-relaxed text-slate-400">
-                  {t.calculator.timeSavedDesc}
+            <div className="mb-4 grid grid-cols-2 gap-4">
+              {/* Savings ring */}
+              <div className="flex flex-col items-center gap-3 rounded-2xl border border-slate-700 px-4 py-6">
+                <p className="text-[11px] font-bold tracking-widest text-slate-400 uppercase">
+                  {t.calculator.savingsLabel}
+                </p>
+                <svg
+                  viewBox="0 0 180 180"
+                  className="w-36 sm:w-40"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="90"
+                    cy="90"
+                    r="72"
+                    fill="none"
+                    stroke="#D1EAFA"
+                    strokeWidth={7}
+                  />
+                  <circle
+                    cx="90"
+                    cy="90"
+                    r="72"
+                    fill="none"
+                    stroke="#2773F5"
+                    strokeWidth={11}
+                    strokeLinecap="round"
+                    style={{
+                      strokeDasharray: `${sDash} ${CIRC}`,
+                      strokeDashoffset: offset,
+                      transition:
+                        "stroke-dasharray 0.55s cubic-bezier(0.4,0,0.2,1)",
+                    }}
+                  />
+                  <text
+                    x="90"
+                    y="82"
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    fontSize={33}
+                    fontWeight={500}
+                    fill="white"
+                  >
+                    {Math.round(savePct)}%
+                  </text>
+                  <text
+                    x="90"
+                    y="108"
+                    textAnchor="middle"
+                    fontSize={10}
+                    fontFamily="sans-serif"
+                    fill="#94a3b8"
+                  >
+                    {isRtl ? "توفير في التكلفة" : "cost reduction"}
+                  </text>
+                </svg>
+                <p className="text-center text-[11px] leading-relaxed text-slate-500">
+                  {isRtl
+                    ? "تواصل معنا للحصول على تسعيرة مخصصة"
+                    : "Contact us for a tailored quote"}
                 </p>
               </div>
 
-              <div className="bg-slate-850 group relative overflow-hidden rounded-2xl border border-slate-800 p-6">
-                <div className="absolute top-0 right-0 h-24 w-24 rounded-full bg-emerald-500/5 blur-xl"></div>
-                <span className="block text-xs font-bold tracking-widest text-slate-400 uppercase">
-                  {t.calculator.capacityBoost}
-                </span>
-                <span className="my-2 block font-mono text-4xl font-black tracking-tight text-emerald-400 sm:text-5xl">
-                  +{calculatedCapacityBoost}
-                </span>
-                <p className="text-xs leading-relaxed text-slate-400">
-                  {t.calculator.capacityBoostDesc}
+              {/* Volume ring */}
+              <div className="flex flex-col items-center gap-3 rounded-2xl border border-slate-700 px-4 py-6">
+                <p className="text-[11px] font-bold tracking-widest text-slate-400 uppercase">
+                  {t.calculator.volumeLabelGraph}
+                </p>
+                <svg
+                  viewBox="0 0 180 180"
+                  className="w-36 sm:w-40"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="90"
+                    cy="90"
+                    r="72"
+                    fill="none"
+                    stroke="#d1fae5"
+                    strokeWidth={7}
+                  />
+                  <circle
+                    cx="90"
+                    cy="90"
+                    r="72"
+                    fill="none"
+                    stroke="#10b981"
+                    strokeWidth={11}
+                    strokeLinecap="round"
+                    style={{
+                      strokeDasharray: `${vDash} ${CIRC}`,
+                      strokeDashoffset: offset,
+                      transition:
+                        "stroke-dasharray 0.55s cubic-bezier(0.4,0,0.2,1)",
+                    }}
+                  />
+                  <text
+                    x="90"
+                    y="82"
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    fontSize={33}
+                    fontWeight={500}
+                    fill="white"
+                  >
+                    {Math.round(volPct)}%
+                  </text>
+                  <text
+                    x="90"
+                    y="108"
+                    textAnchor="middle"
+                    fontSize={10}
+                    fontFamily="sans-serif"
+                    fill="#94a3b8"
+                  >
+                    {isRtl ? "زيادة شهرية" : "more monthly scans"}
+                  </text>
+                </svg>
+                <p className="text-center text-[11px] leading-relaxed text-slate-500">
+                  {isRtl
+                    ? "تغطية ٢٤/٧ مكتملة بالفعل"
+                    : "Full 24/7 coverage already achieved"}
                 </p>
               </div>
             </div>
@@ -179,8 +264,8 @@ export default function Calculator({ t, isRtl }: CalculatorProps) {
                 </span>
                 <h4 className="text-lg font-bold tracking-tight text-white">
                   {isRtl
-                    ? "احصل على تسعير مخصص بناءً على حجم حالاتك!"
-                    : "We offer discounted rates for volumes exceeding 300 scans!"}
+                    ? "تخفيضات للباقات التي تتخطى 300 فحص شهري!"
+                    : "Discounted rates for volumes exceeding 300 scans!"}
                 </h4>
                 <p className="mt-1 text-xs leading-normal text-slate-400">
                   {isRtl

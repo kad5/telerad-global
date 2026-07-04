@@ -3,17 +3,23 @@ import {
   MessageSquare,
   ExternalLink,
   Mail,
-  Activity,
+  BrainCircuit,
 } from "lucide-react"
 import type { TranslationSet } from "@/lib/translations"
 import { buildWhatsAppLink } from "@/lib/whatsapp"
+import type { ContactsType } from "./MarketingPage"
 
 interface ContactInfoCardsProps {
   t: TranslationSet
   isRtl: boolean
+  contacts: ContactsType
 }
 
-export default function ContactInfoCards({ t, isRtl }: ContactInfoCardsProps) {
+export default function ContactInfoCards({
+  t,
+  isRtl,
+  contacts,
+}: ContactInfoCardsProps) {
   const generalWhatsAppLink = buildWhatsAppLink(
     isRtl
       ? "أهلاً تيلي راد جلوبال، أود الاستفسار عن خدمات كتابة تقارير الأشعة عن بعد لمركزنا."
@@ -21,7 +27,10 @@ export default function ContactInfoCards({ t, isRtl }: ContactInfoCardsProps) {
   )
 
   return (
-    <section className="scroll-mt-18 border-b border-slate-100 bg-white py-16 sm:py-20">
+    <section
+      id="callUs"
+      className="scroll-mt-18 border-b border-slate-100 bg-white py-16 sm:py-20"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-3xl text-center">
           <h2 className="mb-2 text-xs font-bold tracking-widest text-brand-600 uppercase">
@@ -34,7 +43,7 @@ export default function ContactInfoCards({ t, isRtl }: ContactInfoCardsProps) {
 
         <div className="mx-auto grid max-w-6xl gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
           {/* Direct Telephone Operations Desk */}
-          <div className="space-y-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-6 transition-all hover:shadow-md">
+          <div className="space-y-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-6 transition-all">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
               <Phone className="h-5 w-5" />
             </div>
@@ -48,7 +57,7 @@ export default function ContactInfoCards({ t, isRtl }: ContactInfoCardsProps) {
                     {t.contactInfo.egyptOffice}
                   </span>
                   <a
-                    href="tel:+201008125634"
+                    href={`tel:${contacts.telEg}`}
                     className="mt-0.5 block font-bold text-slate-900 transition-colors hover:text-brand-600"
                   >
                     {t.contactInfo.egyptOfficeVal}
@@ -59,7 +68,7 @@ export default function ContactInfoCards({ t, isRtl }: ContactInfoCardsProps) {
                     {t.contactInfo.gulfRegion}
                   </span>
                   <a
-                    href="tel:+966501234567"
+                    href={`tel:${contacts.telAb}`}
                     className="mt-0.5 block font-bold text-slate-900 transition-colors hover:text-brand-600"
                   >
                     {t.contactInfo.gulfRegionVal.split(" (")[0]}
@@ -70,7 +79,7 @@ export default function ContactInfoCards({ t, isRtl }: ContactInfoCardsProps) {
           </div>
 
           {/* Direct Social / Messaging channels (WhatsApp, Telegram) */}
-          <div className="space-y-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-6 transition-all hover:shadow-md">
+          <div className="space-y-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-6 transition-all">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
               <MessageSquare className="h-5 w-5" />
             </div>
@@ -93,7 +102,7 @@ export default function ContactInfoCards({ t, isRtl }: ContactInfoCardsProps) {
                 </a>
 
                 <a
-                  href="https://t.me/TeleRadGlobalSupport"
+                  href={contacts.telegram}
                   target="_blank"
                   referrerPolicy="no-referrer"
                   className="flex items-center justify-between rounded-lg border border-sky-100/50 bg-sky-50 p-2 font-bold text-sky-800 transition-all hover:bg-sky-100"
@@ -109,7 +118,7 @@ export default function ContactInfoCards({ t, isRtl }: ContactInfoCardsProps) {
           </div>
 
           {/* Business Email & Facebook */}
-          <div className="space-y-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-6 transition-all hover:shadow-md md:col-span-2 lg:col-span-1">
+          <div className="space-y-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-6 transition-all md:col-span-2 lg:col-span-1">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-800">
               <Mail className="h-5 w-5" />
             </div>
@@ -137,13 +146,13 @@ export default function ContactInfoCards({ t, isRtl }: ContactInfoCardsProps) {
                     {t.contactInfo.facebookLabel}
                   </span>
                   <a
-                    href="https://facebook.com/TeleRadGlobal"
+                    href={contacts.facebook}
                     target="_blank"
                     referrerPolicy="no-referrer"
                     className="mt-0.5 inline-flex items-center gap-1 font-bold text-slate-900 hover:text-brand-600"
                   >
                     <span>TeleRad Global Official</span>
-                    <Activity className="h-3.5 w-3.5 text-brand-600" />
+                    <BrainCircuit className="h-3.5 w-3.5 text-brand-600" />
                   </a>
                 </div>
               </div>

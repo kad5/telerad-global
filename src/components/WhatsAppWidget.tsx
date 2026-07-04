@@ -11,10 +11,10 @@ export default function WhatsAppWidget({ isRtl }: WhatsAppWidgetProps) {
       : "Hello TeleRad Global, I would like to inquire about teleradiology reporting services for our center."
   )
 
-  /* Highly visible, persistent interactive WhatsApp floating lead-generator widget */
-
   return (
-    <div className="pointer-events-none fixed bottom-6 left-6 z-50 flex flex-col items-end gap-3">
+    <div
+      className={`pointer-events-none fixed bottom-6 ${isRtl ? "left-6" : "right-6"} z-50 flex flex-col items-end gap-3`}
+    >
       {/* Dynamic speech bubble warning/reminder that reps are online */}
       <div className="pointer-events-auto flex max-w-[200px] animate-bounce items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-2 text-[10px] font-bold text-slate-800 shadow-xl sm:text-xs">
         <span className="h-2 w-2 shrink-0 animate-ping rounded-full bg-emerald-500"></span>

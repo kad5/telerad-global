@@ -78,64 +78,6 @@ export default function Stats({ t, isRtl }: StatsProps) {
             </span>
           </div>
         </div>
-        {/*
-        <div className="grid grid-cols-2 gap-6 sm:gap-8 lg:grid-cols-4">
-          <div className="border-slate-150 rounded-xl border bg-slate-50 p-6 text-center transition-shadow hover:shadow-md">
-            <span className="text-2.5xl sm:text-3.5xl block font-mono font-black tracking-tight text-brand-600">
-              {t.stats.reports}
-            </span>
-            <span className="mt-2 block text-xs font-bold text-slate-900 sm:text-sm">
-              {t.stats.reportsLabel}
-            </span>
-            <span className="mt-1 block text-[11px] leading-normal text-slate-500">
-              {isRtl
-                ? "تمت مراجعتها طبياً وتوقيعها قانونياً"
-                : "All reports medically audited & legally signed"}
-            </span>
-          </div>
-
-          <div className="border-slate-150 rounded-xl border bg-slate-50 p-6 text-center transition-shadow hover:shadow-md">
-            <span className="text-2.5xl sm:text-3.5xl block font-mono font-black tracking-tight text-brand-600">
-              {t.stats.patients}
-            </span>
-            <span className="mt-2 block text-xs font-bold text-slate-900 sm:text-sm">
-              {t.stats.patientsLabel}
-            </span>
-            <span className="mt-1 block text-[11px] leading-normal text-slate-500">
-              {isRtl
-                ? "في مستشفيات الخليج، مصر وإفريقيا"
-                : "Across Gulf, Egypt, and East Africa hospitals"}
-            </span>
-          </div>
-
-          <div className="border-slate-150 rounded-xl border bg-slate-50 p-6 text-center transition-shadow hover:shadow-md">
-            <span className="text-2.5xl sm:text-3.5xl block font-mono font-black tracking-tight text-emerald-600">
-              {t.stats.turnaround}
-            </span>
-            <span className="mt-2 block text-xs font-bold text-slate-900 sm:text-sm">
-              {t.stats.turnaroundLabel}
-            </span>
-            <span className="mt-1 block text-[11px] leading-normal text-slate-500">
-              {isRtl
-                ? "للحالات الروتينية، وأقل للطارئة"
-                : "For routine cases, even faster for STAT emergency"}
-            </span>
-          </div>
-
-          <div className="border-slate-150 rounded-xl border bg-slate-50 p-6 text-center transition-shadow hover:shadow-md">
-            <span className="text-2.5xl sm:text-3.5xl block font-mono font-black tracking-tight text-slate-900">
-              {t.stats.accuracy}
-            </span>
-            <span className="mt-2 block text-xs font-bold text-slate-900 sm:text-sm">
-              {t.stats.accuracyLabel}
-            </span>
-            <span className="mt-1 block text-[11px] leading-normal text-slate-500">
-              {isRtl
-                ? "معدل خطأ طبي يقارب الصفر مطلقاً"
-                : "Near-zero discrepency rate under QA system"}
-            </span>
-          </div>
-        </div>*/}
       </div>
     </section>
   )

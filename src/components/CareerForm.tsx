@@ -113,12 +113,9 @@ export default function CareerForm({ t, isRtl }: CareerFormProps) {
   )
   /* Right side: Radiologist Job CV Upload and Subspecialty Picker */
   return (
-    <div id="career-portal" className="scroll-mt-18 lg:col-span-6">
-      <div className="space-y-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-xl sm:p-10">
+    <div id="career-portal" className="scroll-mt-28 lg:col-span-6">
+      <div className="h-full space-y-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-xl sm:p-10">
         <div className="space-y-2">
-          <span className="inline-block rounded-md border border-amber-100 bg-amber-50 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-amber-800 uppercase">
-            {isRtl ? "توظيف أطباء أشعة" : "Now Recruiting"}
-          </span>
           <h3 className="text-xl leading-none font-extrabold tracking-tight text-slate-900 sm:text-2xl">
             {t.careerForm.sectionTitle}
           </h3>
@@ -239,7 +236,7 @@ export default function CareerForm({ t, isRtl }: CareerFormProps) {
               <label className="block text-xs font-bold text-slate-700">
                 {t.careerForm.subspecialties}
               </label>
-              <div className="grid max-h-[140px] grid-cols-1 gap-1.5 overflow-y-auto rounded-lg border border-slate-200 bg-slate-50 p-2.5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 rounded-lg border border-slate-200 bg-slate-50 p-2.5 sm:grid-cols-2">
                 {t.careerForm.subspecialtiesList.map((sub, idx) => {
                   const isChecked =
                     careerForm.selectedSubspecialties.includes(sub)

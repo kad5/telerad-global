@@ -1,8 +1,8 @@
 {
-  "projectName": "start-app",
+  "projectName": "telrad global",
   "mode": "file-router",
   "typescript": true,
-  "packageManager": "pnpm",
+  "packageManager": "npm",
   "includeExamples": false,
   "tailwind": true,
   "addOnOptions": {},

@@ -1,11 +1,5 @@
 import { Link } from "@tanstack/react-router"
-import {
-  Activity,
-  BrainCircuit,
-  Languages,
-  ArrowLeft,
-  ArrowRight,
-} from "lucide-react"
+import { BrainCircuit, Languages, ArrowLeft, ArrowRight } from "lucide-react"
 import type { TranslationSet } from "@/lib/translations"
 
 interface HeaderProps {
@@ -56,7 +50,7 @@ export default function Header({ lang, t }: HeaderProps) {
           </a>
           <a
             href="#testimonials"
-            className="py-2 text-center break-all transition-colors hover:text-brand-600"
+            className={`py-2 text-center ${lang === "en" ? "break-all" : ""} transition-colors hover:text-brand-600`}
           >
             {t.nav.testimonials}
           </a>
@@ -67,7 +61,7 @@ export default function Header({ lang, t }: HeaderProps) {
             {t.nav.career}
           </a>
           <a
-            href="#contact"
+            href="#callUs"
             className="py-2 text-center transition-colors hover:text-brand-600"
           >
             {t.nav.contact}

@@ -36,30 +36,30 @@ export interface TranslationSet {
   services: {
     sectionTitle: string
     sectionSubtitle: string
-    hospitalTitle: string
-    hospitalSubtitle: string
-    hospitalDesc: string
-    hospitalBullet1: string
-    hospitalBullet2: string
-    hospitalBullet3: string
-    hospitalBullet4: string
-    hospitalCta: string
-    patientTitle: string
-    patientSubtitle: string
-    patientDesc: string
-    patientBullet1: string
-    patientBullet2: string
-    patientBullet3: string
-    patientBullet4: string
-    patientCta: string
-    careerTitle: string
-    careerSubtitle: string
-    careerDesc: string
-    careerBullet1: string
-    careerBullet2: string
-    careerBullet3: string
-    careerBullet4: string
-    careerCta: string
+    // Feature 1: Flexible arrangement
+    f1Title: string
+    f1Desc: string
+    // Feature 2: 24/7 coverage
+    f2Title: string
+    f2Desc: string
+    // Feature 3: All modalities
+    f3Title: string
+    f3Desc: string
+    // Feature 4: Subspecialized consultants
+    f4Title: string
+    f4Desc: string
+    // Feature 5: TAT (featured stat card)
+    f5Stat: string
+    f5Title: string
+    f5Desc: string
+    // Feature 6: Financial packages
+    f6Title: string
+    f6Desc: string
+    // Feature 7: Tech infrastructure + support
+    f7Title: string
+    f7Desc: string
+    // Bottom CTA
+    cta: string
   }
   calculator: {
     sectionTitle: string
@@ -75,6 +75,10 @@ export interface TranslationSet {
     capacityBoost: string
     capacityBoostDesc: string
     cta: string
+    hoursLabel: string
+    volumeLabel: string
+    savingsLabel: string
+    volumeLabelGraph: string
   }
   testimonials: {
     sectionTitle: string
@@ -116,7 +120,6 @@ export interface TranslationSet {
     successTitle: string
     successDesc: string
     hospitalOption: string
-    patientOption: string
     otherOption: string
     iAmA: string
   }
@@ -156,7 +159,7 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
     seo: {
       title: "TeleRad Global | 24/7 Teleradiology Reporting Services",
       description:
-        "Premium 24/7 teleradiology coverage for hospitals and radiology centers across Egypt, the Gulf, Iraq, Yemen, Libya,  Somalia, and Africa. Subspecialized reads in under 90 minutes from experienced consultants.",
+        "Premium 24/7 teleradiology coverage for hospitals and radiology centers across Egypt, the Gulf, Yemen,Iraq, Libya, Somalia, and Africa. Subspecialized reads in under 40 minutes from experienced consultants.",
     },
     nav: {
       logo: "TeleRad Global",
@@ -172,11 +175,11 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
       title: "Fast, Subspecialized",
       titleHighlight: "Radiology Reporting",
       subtitle:
-        "Empowering small hospitals and radiology centers in Egypt, the Gulf, Iraq, and Africa with secure, ultra-fast, expert radiological interpretation within 2 hours. Driven by world-class Egyptian consultants.",
-      ctaPrimary: "Request Center Partner Package",
-      ctaSecondary: "Get a Scan Read (Second Opinion)",
+        "Empowering hospitals and radiology centers in Egypt, the Gulf, Yemen, Iraq, Libya, and Africa with secure, ultra-fast, expert radiological interpretation within 40 minutes. Driven by world-class consultants.",
+      ctaPrimary: "Request a Partner Package",
+      ctaSecondary: "Explore Our Services",
       trustInfo:
-        "✓ PACS/DICOM Integrated | ✓ Joint Commission Compliant Protocol | ✓ No Setup Fee or minimums",
+        "✓ PACS/DICOM Integrated | ✓ Joint Commission Compliant Protocol | ✓ No Setup Fee or Minimums",
     },
     stats: {
       sectionTitle: "Teleradiology in Numbers",
@@ -186,61 +189,50 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
       reportsLabel: "Verified Reports Written",
       patients: "24/7",
       patientsLabel: "Reporting Service Uptime",
-      turnaround: "90 Minutes",
-      turnaroundLabel: "Turnaround Time (TAT) \n for urgent cases",
+      turnaround: "40 Minutes",
+      turnaroundLabel: "Turnaround Time (TAT)\nfor urgent cases",
       accuracy: "99.8%",
       accuracyLabel: "Medical Quality Accuracy",
     },
     services: {
-      sectionTitle: "Tailored Teleradiology Services",
-      sectionSubtitle:
-        "Expert solutions designed for clinics, hospitals, individuals, and diagnostic centers",
-      hospitalTitle: "Hospitals & Radiology Centers",
-      hospitalSubtitle: "Flexible Teleradiology Solutions",
-      hospitalDesc:
-        "Comprehensive reporting support for clinical workflows. We act as your extended diagnostic department, ensuring no scan lies unread.",
-      hospitalBullet1:
-        "Full or partial reporting of your daily imaging workload (MRI, CT, X-Ray, Mammogram, Ultrasound).",
-      hospitalBullet2:
-        "On-demand night shifts, weekend reporting, and overflow support to eliminate bottlenecks.",
-      hospitalBullet3:
-        "Subspecialized consultants (Neuroradiology, MSK, Pediatrics, Cardiopulmonary).",
-      hospitalBullet4:
-        "Zero-footprint HTML5 DICOM viewer and rapid cloud PACS synchronization.",
-      hospitalCta: "Connect Your Center via WhatsApp",
+      sectionTitle: "Why partner with TeleRad Global",
+      sectionSubtitle: "Everything your radiology department needs",
 
-      patientTitle: "Individual Patients",
-      patientSubtitle: "Expert Radiology Second Opinion",
-      patientDesc:
-        "Gain clinical clarity on your medical scans. Have your MRI, CT, or X-Ray re-read by Egypt's top subspecialized radiology consultants.",
-      patientBullet1:
-        "Clear, understandable reports translated into easy-to-read English or Arabic.",
-      patientBullet2:
-        "Meticulous correlation of clinical history with imaging findings.",
-      patientBullet3:
-        "Confidential, double-blinded expert consultation without long waiting lists.",
-      patientBullet4:
-        "Secure file link upload (GDrive, Dropbox, WeTransfer) with 24-hour turnaround.",
-      patientCta: "Upload Scan & Consult Rep",
+      f1Title: "Zero commitment to start",
+      f1Desc:
+        "Full or partial workload coverage, nights-only, or on-demand backup. No minimum volume, no upfront fees, no recurring contract costs. Begin from a single case.",
 
-      careerTitle: "Radiologists Wanted",
-      careerSubtitle: "Join Egypt's Elite Diagnostic Team",
-      careerDesc:
-        "Are you a certified radiologist with a clear subspeciality? Work remotely with a premier network servicing patients across the Gulf and Africa.",
-      careerBullet1:
-        "State-of-the-art WebPACS workstation accessible securely from anywhere.",
-      careerBullet2:
-        "Flexible reporting workloads that easily fit your active schedule.",
-      careerBullet3:
-        "Competitive, reliable pay-per-case structure directly in USD/SAR.",
-      careerBullet4:
-        "Continuous peer-review learning from top teleradiology leaders.",
-      careerCta: "Fill Out Joining Form Below",
+      f2Title: "Always on. No Exceptions",
+      f2Desc:
+        "Fully active every day of the year — weekends, public holidays, peak seasons. No blackouts, no coverage gaps.",
+
+      f3Title: "Full modality coverage",
+      f3Desc:
+        "MRI · CT · X-Ray · Ultrasound · Mammography · Fluoroscopy. Everything from routine plain films to complex advanced studies.",
+
+      f4Title: "Subspecialized consultants",
+      f4Desc:
+        "FRCR, Egyptian MD, FEBR & Arab Board certified with 10+ years subspecialized all radiological subspecialities including Neuro, MSK, Thoracic, Pediatric, Abdominal imaging and more.",
+
+      f5Stat: "< 40 MIN",
+      f5Title: "Avg. urgent case turnaround time",
+      f5Desc:
+        "Average turnaround for STAT and emergency cases. Swift structured reporting for routine cases with zero queue buildup.",
+
+      f6Title: "Volume-based flexible pricing",
+      f6Desc:
+        "Variable and fully customizable packages priced around your actual workload — designed to grow with your center, not strain it.",
+
+      f7Title: "Full tech stack & 24/7 support",
+      f7Desc:
+        "Cloud PACS, doctor & patient portals, zero-footprint DICOM viewers, flexible routing — fully configurable with round-the-clock support included.",
+
+      cta: "Get your custom partner package",
     },
     calculator: {
       sectionTitle: "Diagnostic Efficiency Calculator",
       sectionSubtitle:
-        "Estimate how much reporting time and clinical capacity your facility can gain using TeleRad Global",
+        "Estimate how much you can save and th extra capacity your facility can gain using TeleRad Global",
       scanType: "Primary Scan Type",
       mri: "MRI (Resonance)",
       ct: "CT (Tomography)",
@@ -254,6 +246,10 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
       capacityBoostDesc:
         "Estimated increase in active scan intake without hiring additional full-time on-site staff.",
       cta: "Instantly Claim Your Partner Rate via WhatsApp",
+      hoursLabel: "Daily hours covered by an on-site radiologist",
+      volumeLabel: "Average daily CT & MRI scans",
+      volumeLabelGraph: "Extra monthly scans",
+      savingsLabel: "Budget savings",
     },
     testimonials: {
       sectionTitle: "Trusted by Clinical Leaders",
@@ -265,7 +261,7 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
           role: "Director of Radiology",
           organization: "Al-Hayat Medical Center",
           country: "Riyadh, Saudi Arabia 🇸🇦",
-          text: "TeleRad Global transformed our night-shift reporting. Their subspecialized Neuroradiology reports are delivered in less than 90 minutes. Our clinicians are incredibly satisfied with the depth and clarity of the findings, which has directly elevated our hospital's reputation.",
+          text: "TeleRad Global transformed our night-shift reporting. Their subspecialized Neuroradiology reports are delivered in less than 40 minutes. Our clinicians are incredibly satisfied with the depth and clarity of the findings, which has directly elevated our hospital's reputation.",
         },
         {
           name: "Dr. Mayada El-Fayoumi",
@@ -325,8 +321,7 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
       successTitle: "Inquiry Sent Successfully!",
       successDesc:
         "Thank you for reaching out. We have logged your request. For immediate response, please click the WhatsApp button to initiate a direct chat with our regional sales lead.",
-      hospitalOption: "Hospital / Radiology Center Owner",
-      patientOption: "Individual Patient (Scan Read)",
+      hospitalOption: "Hospital / Radiology Center",
       otherOption: "Other Inquiry",
       iAmA: "I am a...",
     },
@@ -348,13 +343,13 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
       facebookVal: "facebook.com/TeleRadGlobal",
     },
     faqs: {
-      sectionTitle: "Frequently Asked Questions (SEO FAQs)",
+      sectionTitle: "Frequently Asked Questions",
       sectionSubtitle:
-        "Answers to common operational inquiries from regional hospital directors and clinics",
+        "Answers to common operational inquiries from regional hospital directors and radiology center managers",
       list: [
         {
           q: "What is your typical turnaround time (TAT) for reports?",
-          a: "Our standard turnaround time is under 2 hours. For emergency (STAT) cases, we deliver high-priority reports in less than 30 minutes. We operate 24 hours a day, 365 days a year, including all national holidays in Egypt and the Gulf.",
+          a: "Our average turnaround time for STAT and emergency cases is under 40 minutes. For standard routine cases, reports are delivered in a swift time. We operate 24 hours a day, 365 days a year, including all national holidays in Egypt and the Gulf.",
         },
         {
           q: "How does the cloud DICOM / PACS integration work?",
@@ -362,15 +357,15 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
         },
         {
           q: "Are the reports written by certified specialists?",
-          a: "Yes. Every report is compiled and signed by an elite, board-certified Egyptian consultant radiologist who specializes in the specific modality or body area (e.g. Neuroradiology, MSK). Additionally, we implement a double-read Quality Assurance protocol on all cases.",
-        },
-        {
-          q: "Do you offer teleradiology services to individual patients?",
-          a: "Absolutely. Patients who have undergone a scan (MRI, CT, Ultrasound) and need a reliable second opinion can upload their files securely. We provide a comprehensive report within 24 hours written in professional clinical terms with a simple, clear explanation.",
+          a: "Yes. Every report is compiled and signed by an elite, board-certified consultant radiologist who specializes in the specific modality or body area (e.g. Neuroradiology, MSK). Additionally, we implement a double-read Quality Assurance protocol.",
         },
         {
           q: "Is there an upfront setup fee or minimum contract volume?",
-          a: "No. There are no setup fees or hidden costs. We provide a flexible pay-per-case structure that is ideal for small hospitals and radiology centers that have variable daily workloads or need backup coverage.",
+          a: "No. There are no setup fees, hidden costs, or minimum case commitments. We offer a fully flexible pay-per-case model that is ideal for small and medium hospitals and radiology centers with variable daily workloads.",
+        },
+        {
+          q: "What modalities do you cover?",
+          a: "We cover the full range of diagnostic imaging: MRI, CT, X-Ray, Ultrasound, Mammography, and Fluoroscopy. Our subspecialized consultants include Neuroradiology, MSK, Thoracic, Abdominal, Pediatric, and Women's Imaging specialists.",
         },
       ],
     },
@@ -378,16 +373,17 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
       tagline:
         "Sleek, trusted, and highly accurate medical imaging reporting at your fingertips.",
       coverage:
-        "Proudly serving Egypt, Saudi Arabia, UAE, Qatar, Kuwait, Oman, Bahrain, Iraq, Libya, Somalia, and East Africa.",
+        "Proudly serving Egypt, Saudi Arabia, Yemen, UAE, Qatar, Kuwait, Oman, Bahrain, Sudan, Palestine, Iraq, Libya, Somalia, and Africa.",
       rights:
         "© 2026 TeleRad Global. All rights reserved. Professional Teleradiology Solutions.",
     },
   },
+
   ar: {
     seo: {
       title: "تيلي راد جلوبال | خدمات كتابة تقارير الأشعة عن بعد 24/7",
       description:
-        "تغطية تيليراديولوجي متميزة على مدار الساعة للمستشفيات ومراكز الأشعة في مصر والخليج والعراق وليبيا والصومال. تقارير متكاملة خلال أقل من تسعين دقيقة من استشاريين خبراء معتمدين.",
+        "تغطية تيليراديولوجي متميزة على مدار الساعة للمستشفيات ومراكز الأشعة في مصر والخليج واليمن والعراق وليبيا والصومال و أفريقيا. تقارير متكاملة خلال أقل من أربعين دقيقة من استشاريين خبراء معتمدين.",
     },
     nav: {
       logo: "تيلي راد جلوبال",
@@ -404,9 +400,9 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
       title: "تقارير أشعة تخصصية فائقة",
       titleHighlight: "السرعة والدقة",
       subtitle:
-        "نمكن المستشفيات الصغيرة ومراكز الأشعة في مصر، الخليج، اليمن, العراق، وإفريقيا من الحصول على تقارير تشخيصية معتمدة من نخبة من الاستشاريين في أقل من تسعين وبأعلى معايير الأمان.",
-      ctaPrimary: "طلب باقة الشراكة للمراكز والمستشفيات",
-      ctaSecondary: "طلب قراءة أشعة (رأي طبي ثانٍ)",
+        "نمكن المستشفيات ومراكز الأشعة في مصر، الخليج، اليمن، العراق، ليبيا, وإفريقيا من الحصول على تقارير تشخيصية معتمدة من نخبة الاستشاريين في أقل من أربعين دقيقة وبأعلى معايير الأمان.",
+      ctaPrimary: "طلب باقة شراكة مخصصة",
+      ctaSecondary: "استكشف خدماتنا",
       trustInfo:
         "✓ حلول مختلفة لبنية PACS/DICOM | ✓ نظام جودة مزدوج متكامل | ✓ بدون رسوم تأسيس أو حد أدنى",
     },
@@ -418,61 +414,50 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
       reportsLabel: "تقرير أشعة تشخيصي",
       patients: "24/7",
       patientsLabel: "تقارير على مدار اليوم",
-      turnaround: "90 دقيقة",
-      turnaroundLabel: "وقت كتابة و تسليم\n التقارير العاجلة  (TAT)",
+      turnaround: "40 دقيقة",
+      turnaroundLabel: "وقت كتابة وتسليم\nالتقارير العاجلة (TAT)",
       accuracy: "99.8%",
       accuracyLabel: "ضمان دقة التشخيص الطبي",
     },
     services: {
-      sectionTitle: "خدمات أشعة عن بعد متكاملة",
-      sectionSubtitle:
-        "حلول احترافية مصممة خصيصاً للمراكز الطبية، المستشفيات، الأفراد، وأطباء الأشعة",
-      hospitalTitle: "المستشفيات ومراكز الأشعة",
-      hospitalSubtitle: "حلول تيلي راديولوجي متكاملة و مرنة",
-      hospitalDesc:
-        "دعم شامل ومتكامل لكافة أعمال كتابة تقارير الأشعة بمؤسستكم. نعتبر امتداداً لقسم الأشعة الخاص بكم لضمان عدم تأخر أي حالة.",
-      hospitalBullet1:
-        "كتابة تقارير كاملة أو جزئية لحالاتكم اليومية (رنين مغناطيسي، أشعة مقطعية، أشعة عادية، ماموجرام، سونار).",
-      hospitalBullet2:
-        "تغطية كاملة للنوبتجيات الليلية، الإجازات الرسمية، وفترات ضغط العمل الزائد.",
-      hospitalBullet3:
-        "تقارير بواسطة استشاريين مصريين متخصصين (أشعة عصبية، عظام، أطفال، قلب وصدر).",
-      hospitalBullet4:
-        "ربط سحابي مجاني وسريع مع أنظمة الـ PACS لتبادل الصور والبيانات الطبية بأمان تام.",
-      hospitalCta: "تواصل لربط مركزك عبر واتساب",
+      sectionTitle: "لماذا الشراكة مع تيلي راد جلوبال",
+      sectionSubtitle: "كل ما يحتاجه قسم الأشعة لديك",
 
-      patientTitle: "الأفراد والمرضى",
-      patientSubtitle: "رأي طبي ثانٍ من كبار الاستشاريين",
-      patientDesc:
-        "احصل على الطمأنينة والوضوح الكامل بخصوص فحوصاتك الطبية. أرسل أشعتك ليتم مراجعتها وكتابة تقريرها بواسطة نخبة من استشاريي مصر.",
-      patientBullet1:
-        "تقارير مفصلة ودقيقة باللغة العربية أو الإنجليزية بأسلوب طبي مفهوم للمريض وعائلته.",
-      patientBullet2:
-        "ربط دقيق بين التاريخ المرضي والأعراض وبين نتائج الأشعة المصورة.",
-      patientBullet3:
-        "استشارات طبية عالية السرية دون الحاجة للانتظار في قوائم مراجعة طويلة.",
-      patientBullet4:
-        "طريقة رفع سهلة للغاية للملفات (جوجل درايف، دروب بوكس، وي ترانسفير) وتوصيل خلال 24 ساعة.",
-      patientCta: "ارفع أشعتك واستشر ممثلنا الآن",
+      f1Title: "لا التزام للبدء",
+      f1Desc:
+        "تغطية كاملة أو جزئية لحجم العمل أو نوبات ليلية فقط أو عند الطلب — بدون حد أدنى للحالات، بدون رسوم تأسيسية، بدون أي تكاليف مسبقة. ابدأ بحالة واحدة.",
 
-      careerTitle: "فرص لأطباء الأشعة",
-      careerSubtitle: "انضم لأكبر شبكة تشخيص رقمي بمصر",
-      careerDesc:
-        "هل أنت طبيب أشعة استشاري أو أخصائي متميز ولديك تخصص دقيق؟ اعمل بمرونة كاملة من منزلك مع منصة تخدم دول الخليج وإفريقيا.",
-      careerBullet1:
-        "محطة عمل متطورة تعتمد على الويب (WebPACS) تمكنك من العمل بأمان وسهولة.",
-      careerBullet2:
-        "مرونة مطلقة في تحديد عدد الحالات ومواعيد كتابة التقارير التي تناسب جدولك.",
-      careerBullet3:
-        "عوائد مادية ممتازة ومجزية تحسب بدقة لكل حالة وتدفع مباشرة بالدولار أو الريال السعودي.",
-      careerBullet4:
-        "تطوير مهني مستمر من خلال نظام المراجعة والتدقيق والتعاون مع كبار الأطباء.",
-      careerCta: "ملء استمارة انضمام الأطباء بالأسفل",
+      f2Title: "متاحون دائماً. بلا استثناء",
+      f2Desc:
+        "فريقنا نشط على مدار الساعة طوال أيام السنة — بما في ذلك عطلات نهاية الأسبوع والأعياد الرسمية وأوقات الذروة. لا فجوات في التغطية.",
+
+      f3Title: "تغطية شاملة لجميع الفحوصات",
+      f3Desc:
+        "رنين مغناطيسي · أشعة مقطعية · أشعة عادية · سونار · ماموجرام · فلوروسكوبي — من الفحوصات البسيطة حتى الأكثر تعقيدا.",
+
+      f4Title: "استشاريون معتمدون ومتخصصون",
+      f4Desc:
+        "حاصلين على FRCR أوالدكتوراه المصرية أو الزمالة المصرية و البورد العربي بخبرة تزيد على 10 سنوات في الأشعة بمختلف تخصصاتها مثل الجهاز العصبي والعظام والصدر والأطفال والبطن وخلافه.",
+
+      f5Stat: "40 دقيقة",
+      f5Title: "متوسط وقت تسليم الحالات الطارئة",
+      f5Desc:
+        "متوسط وقت الاستجابة للحالات الطارئة (STAT). تقارير سريعة ومنظمة للحالات الروتينية دون أي تراكم.",
+
+      f6Title: "باقات مخصصة بتسعير مرن يناسبك",
+      f6Desc:
+        "باقات وأسعار مفصلة لك خصيصا ولاحتياجاتك بناءً على حجم حالاتك الفعلية — تنمو معك ولا تُثقلك.",
+
+      f7Title: "بنية تقنية متكاملة ودعم مستمر",
+      f7Desc:
+        "PACS سحابي، بوابة أطباء ومرضى، مشاهدة DICOM بدون تثبيت، وحلول توجيه مرنة — مع دعم فني على مدار الساعة بدون رسوم إضافية.",
+
+      cta: "احصل على باقة شراكتك المخصصة",
     },
     calculator: {
       sectionTitle: "حاسبة الكفاءة والإنتاجية الطبية",
       sectionSubtitle:
-        "احسب الوقت والقدرة الاستيعابية التي يمكن لمركزك أو مستشفاك توفيرها عند التعاون معنا",
+        "احسب قيمة التوفير والقدرة الاستيعابية التي يمكن لمركزك أو مستشفاك توفيرها عند التعاون معنا",
       scanType: "نوع الفحص الرئيسي",
       mri: "رنين مغناطيسي (MRI)",
       ct: "أشعة مقطعية (CT Scan)",
@@ -486,18 +471,22 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
       capacityBoostDesc:
         "زيادة متوقعة في استقبال حالات أشعة جديدة دون الحاجة لتوظيف أطباء أشعة إضافيين بدوام كامل.",
       cta: "احصل على تسعيرة مركزك فوراً عبر واتساب",
+      hoursLabel: "ساعات اليوم المتواجد فيها طبيب بقسم الأشعة",
+      volumeLabel: "متوسط فحوصات المقطعية و الرنين",
+      savingsLabel: "توفير في الميزانية",
+      volumeLabelGraph: "زيادة متوقعة في عدد الفحوصات",
     },
     testimonials: {
       sectionTitle: "ثقة المؤسسات الطبية بالمنطقة",
       sectionSubtitle:
-        "اقرأ تجارب حقيقية لمستشفيات ومراكز أشعة في الخليج ومصر طورت من دقتها بفضل خدماتنا",
+        "اقرأ تجارب حقيقية لمستشفيات ومراكز أشعة في الشرق الأوسط و إفريقيا طورت من الرعاية الصحية بفضل خدماتنا",
       list: [
         {
           name: "د. أحمد الشمري",
           role: "مدير قسم الأشعة",
           organization: "مركز الحياة الطبي",
           country: "الرياض، المملكة العربية السعودية 🇸🇦",
-          text: "غيرت خدمات تيلي راد جلوبال مسار العمل لدينا في النوبتجيات الليلية بشكل كامل. تقارير الأشعة العصبية تصلنا بدقة مذهلة في أقل من 90 دقيقة. الأطباء المعالجون لدينا في غاية الرضا والامتنان لسرعة وجودة التقارير التشخيصية.",
+          text: "غيرت خدمات تيلي راد جلوبال مسار العمل لدينا في النوبتجيات الليلية بشكل كامل. تقارير الأشعة العصبية تصلنا بدقة مذهلة في أقل من 40 دقيقة. الأطباء المعالجون لدينا في غاية الرضا والامتنان لسرعة وجودة التقارير التشخيصية.",
         },
         {
           name: "د. ميادة الفيومي",
@@ -547,7 +536,7 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
     contactForm: {
       sectionTitle: "احصل على عرض أسعار مخصص لمركزك",
       sectionSubtitle:
-        "أرسل تفاصيل فحصك أو متطلبات مركزك وسيتواصل معك ممثلنا الإقليمي في غضون 15 دقيقة",
+        "أرسل تفاصيل متطلبات مركزك وسيتواصل معك ممثلنا الإقليمي في غضون 15 دقيقة",
       name: "اسم جهة الاتصال / اسم المستشفى والمستوصف",
       email: "البريد الإلكتروني للعمل",
       phone: "رقم الهاتف والواتساب",
@@ -557,8 +546,7 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
       successTitle: "تم إرسال طلبك بنجاح!",
       successDesc:
         "شكرًا لتواصلك معنا. لقد قمنا بتسجيل طلبك في نظام الدعم الطبي. للحصول على رد فوري ومباشر، يرجى النقر على زر الواتساب لبدء محادثة مباشرة مع مسؤول المبيعات الإقليمي.",
-      hospitalOption: "صاحب مستشفى / مركز أشعة",
-      patientOption: "مريض يرغب في قراءة أشعة (رأي ثانٍ)",
+      hospitalOption: "مستشفى / مركز أشعة",
       otherOption: "استفسار آخر عام",
       iAmA: "أنا...",
     },
@@ -580,13 +568,13 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
       facebookVal: "facebook.com/TeleRadGlobal",
     },
     faqs: {
-      sectionTitle: "الأسئلة الشائعة ومحركات البحث (SEO)",
+      sectionTitle: "الأسئلة الشائعة",
       sectionSubtitle:
         "إجابات وافية على كافة التساؤلات التشغيلية من مدراء المستشفيات وأصحاب المراكز",
       list: [
         {
           q: "ما هو الوقت المستغرق لكتابة وتسليم تقارير الأشعة؟",
-          a: "الوقت القياسي المعتاد لدينا هو أقل من ساعتين لجميع الحالات العادية. أما بالنسبة لحالات الطوارئ والإنقاذ (STAT)، فإننا نقوم بتسليم التقارير التخصصية فائقة السرية في أقل من 30 دقيقة. نعمل على مدار 24 ساعة يومياً، طوال أيام السنة بما في ذلك العطلات الرسمية والأعياد.",
+          a: "متوسط وقت استجابتنا للحالات الطارئة (STAT) هو أقل من أربعين دقيقة. أما بالنسبة للحالات الاعتيادية، فيتم تسليم التقارير في أوقات قياسية. نعمل على مدار 24 ساعة يومياً، طوال أيام السنة بما في ذلك العطلات الرسمية والأعياد.",
         },
         {
           q: "كيف تتم عملية الربط الإلكتروني السحابي مع أجهزتنا الطبية؟",
@@ -594,15 +582,15 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
         },
         {
           q: "هل التقارير يكتبها أطباء أشعة استشاريون معتمدون؟",
-          a: "نعم وبلا شك. كل تقرير طبي يتم كتابته وتوقيعه بواسطة استشاري أشعة مصري حاصل على الزمالة أو الدكتوراه ومتخصص بدقة في فحص الحالة (مثل استشاري أشعة عصبية لفحص الرأس). بالإضافة إلى خضوع كافة التقارير لنظام الجودة والتدقيق المزدوج قبل الإرسال.",
-        },
-        {
-          q: "هل تقدمون خدمات قراءة الأشعة للأفراد والمرضى؟",
-          a: "نعم، نقدم خدمة مخصصة للمرضى الراغبين في الحصول على رأي طبي ثانٍ وموثوق لأشعتهم (الرنين، المقطعية، السونار وغيرها). يمكن للمريض رفع الأشعة والحصول على تقرير طبي استشاري تفصيلي ومبسط في غضون 24 ساعة بخصوص حالته.",
+          a: "نعم وبلا شك. كل تقرير طبي يتم كتابته وتوقيعه بواسطة استشاري أشعة حاصل على الزمالة أو الدكتوراه ومتخصص بدقة في فحص الحالة. بالإضافة إلى خضوع التقارير لنظام الجودة والتدقيق المزدوج قبل الإرسال.",
         },
         {
           q: "هل توجد أي رسوم تأسيس أو حد أدنى لعدد الحالات شهرياً؟",
-          a: "لا، لا توجد أي رسوم خفية أو مصاريف تأسيس أولية للربط الإلكتروني. نوفر لعملائنا الكرام نظام محاسبة مرن ومريح للغاية يدفع بالحالة (Pay-per-case)، وهو مثالي جداً للمستشفيات والمراكز الصغيرة والمتوسطة التي تتغير لديها أحجام العمل اليومية.",
+          a: "لا، لا توجد أي رسوم خفية أو مصاريف تأسيسية أولية. نوفر لعملائنا نظام محاسبة مرن يدفع بالحالة (Pay-per-case)، وهو مثالي للمستشفيات والمراكز الصغيرة والمتوسطة التي تتغير لديها أحجام العمل اليومية.",
+        },
+        {
+          q: "ما هي أنواع الفحوصات التي تغطونها؟",
+          a: "نغطي الطيف الكامل للتصوير التشخيصي: رنين مغناطيسي، أشعة مقطعية، أشعة عادية، سونار، ماموجرام، وفلوروسكوبي. يشمل فريقنا متخصصين في أشعة الجهاز العصبي، العظام والمفاصل، الصدر، البطن، الأطفال، وأشعة المرأة.",
         },
       ],
     },
@@ -610,7 +598,7 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
       tagline:
         "تقارير طبية احترافية، فائقة السرعة، وبأعلى درجات الدقة التشخيصية بين يديك.",
       coverage:
-        "نخدم بكل فخر عملائنا في مصر، المملكة العربية السعودية، الإمارات العربية المتحدة، قطر، الكويت، سلطنة عمان، البحرين، العراق، ليبيا، الصومال، وشرق إفريقيا.",
+        "نخدم بكل فخر عملائنا في مصر، المملكة العربية السعودية، اليمن، الإمارات العربية المتحدة، قطر، الكويت، سلطنة عمان، البحرين، السودان، فلسطين، العراق، ليبيا، الصومال، وإفريقيا.",
       rights:
         "© 2026 تيلي راد جلوبال. جميع الحقوق محفوظة لشركة تيلي راد لتشخيص الأشعة وكتابة التقارير الطبية عن بعد.",
     },
