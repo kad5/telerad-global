@@ -19,8 +19,8 @@ interface MarketingPageProps {
 }
 
 const contacts = {
-  telEg: "+201012345678",
-  telAb: "+201012345678",
+  telEg: "+201227851233",
+  telAb: "+201227851233",
   email: "",
   telegram: "https://t.me/TeleRadGlobalSupport",
   facebook: "https://facebook.com/TeleRadGlobal",
