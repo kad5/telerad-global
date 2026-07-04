@@ -8,9 +8,6 @@ import netlify from "@netlify/vite-plugin-tanstack-start" // ← add this
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [devtools(), tailwindcss(), tanstackStart(), netlify(), viteReact()],
-  server: {
-    preset: "netlify",
-  },
   build: {
     rollupOptions: {
       output: {
