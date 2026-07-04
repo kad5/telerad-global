@@ -31,7 +31,7 @@ export default function CareerForm({ t, isRtl }: CareerFormProps) {
   const [isDragOver, setIsDragOver] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
-  const handleCareerSubmit = (e: React.FormEvent) => {
+  const handleCareerSubmit = (e: React.SubmitEvent) => {
     e.preventDefault()
     if (!careerForm.name || !careerForm.phone || !cvFile) {
       alert(
@@ -113,7 +113,7 @@ export default function CareerForm({ t, isRtl }: CareerFormProps) {
   )
   /* Right side: Radiologist Job CV Upload and Subspecialty Picker */
   return (
-    <div id="career-portal" className="scroll-mt-28 lg:col-span-6">
+    <div id="career" className="scroll-mt-28 lg:col-span-6">
       <div className="h-full space-y-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-xl sm:p-10">
         <div className="space-y-2">
           <h3 className="text-xl leading-none font-extrabold tracking-tight text-slate-900 sm:text-2xl">
@@ -245,7 +245,7 @@ export default function CareerForm({ t, isRtl }: CareerFormProps) {
                       type="button"
                       key={idx}
                       onClick={() => handleSubspecialtyToggle(sub)}
-                      className={`flex items-center gap-2 rounded p-1.5 text-start transition-all ${
+                      className={`m-px flex items-center gap-2 rounded p-1.5 text-start transition-all ${
                         isChecked
                           ? "border-brand-200/50 border bg-brand-50 font-bold text-brand-800"
                           : "border border-transparent text-slate-600 hover:bg-white"

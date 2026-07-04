@@ -555,9 +555,9 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
       subtitle:
         "تواصل مباشرة مع مكتب العمليات والمتابعة الطبية لدينا، متواجدون على مدار الساعة 24/7/365",
       egyptOffice: "مكتب مصر وشمال إفريقيا",
-      egyptOfficeVal: "+20 100 812 5634",
+      egyptOfficeVal: "+20 122 785 1233",
       gulfRegion: "منسق منطقة الخليج، العراق والشرق الأوسط",
-      gulfRegionVal: "+966 50 123 4567 (واتساب المبيعات)",
+      gulfRegionVal: "+20 122 785 1233 (واتساب المبيعات)",
       emailLabel: "البريد الإلكتروني للعمليات الطبية",
       emailVal: "operations@teleradglobal.com",
       whatsappLabel: "محادثة واتساب الرسمية",
