@@ -5,9 +5,8 @@ import {
   Mail,
   BrainCircuit,
 } from "lucide-react"
-import type { TranslationSet } from "@/lib/translations"
+import type { TranslationSet, ContactsType } from "@/lib/translations"
 import { buildWhatsAppLink } from "@/lib/whatsapp"
-import type { ContactsType } from "./MarketingPage"
 
 interface ContactInfoCardsProps {
   t: TranslationSet
@@ -57,7 +56,7 @@ export default function ContactInfoCards({
                     {t.contactInfo.egyptOffice}
                   </span>
                   <a
-                    href={`tel:${contacts.telEg}`}
+                    href={`tel:${contacts.egyptNumber}`}
                     className="mt-0.5 block font-bold text-slate-900 transition-colors hover:text-brand-600"
                   >
                     {t.contactInfo.egyptOfficeVal}
@@ -68,7 +67,7 @@ export default function ContactInfoCards({
                     {t.contactInfo.gulfRegion}
                   </span>
                   <a
-                    href={`tel:${contacts.telAb}`}
+                    href={`tel:${contacts.gulfNumber}`}
                     className="mt-0.5 block font-bold text-slate-900 transition-colors hover:text-brand-600"
                   >
                     {t.contactInfo.gulfRegionVal.split(" (")[0]}

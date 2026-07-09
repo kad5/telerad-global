@@ -1,3 +1,23 @@
+export const contacts = {
+  egyptNumber: "+20 122 785 1233",
+  gulfNumber: "+20 122 785 1233",
+  email: "operations@teleradglobal.com",
+  facebook: "facebook.com/TeleRadGlobal",
+  telegram: "@TeleRadGlobalSupport",
+  telegramLink: "https://t.me/TeleRadGlobalSupport",
+  facebookLink: "https://facebook.com/TeleRadGlobal",
+}
+
+export interface ContactsType {
+  egyptNumber: string
+  gulfNumber: string
+  email: string
+  facebook: string
+  telegram: string
+  telegramLink: string
+  facebookLink: string
+}
+
 export interface TranslationSet {
   seo: {
     title: string
@@ -330,17 +350,17 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
       subtitle:
         "Skip the forms and get in touch with our operations desk directly, available 24/7/365",
       egyptOffice: "Egypt & North Africa Desk",
-      egyptOfficeVal: "+20 100 812 5634",
+      egyptOfficeVal: contacts.egyptNumber,
       gulfRegion: "Gulf, Iraq & Middle East Coordinator",
-      gulfRegionVal: "+966 50 123 4567 (WhatsApp)",
+      gulfRegionVal: contacts.gulfNumber,
       emailLabel: "Clinical Email Desk",
-      emailVal: "operations@teleradglobal.com",
+      emailVal: contacts.email,
       whatsappLabel: "Official WhatsApp",
       whatsappVal: "Start Direct Chat",
       telegramLabel: "Official Telegram",
-      telegramVal: "@TeleRadGlobalSupport",
+      telegramVal: contacts.telegram,
       facebookLabel: "Official Facebook Page",
-      facebookVal: "facebook.com/TeleRadGlobal",
+      facebookVal: contacts.facebook,
     },
     faqs: {
       sectionTitle: "Frequently Asked Questions",
@@ -555,17 +575,17 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
       subtitle:
         "تواصل مباشرة مع مكتب العمليات والمتابعة الطبية لدينا، متواجدون على مدار الساعة 24/7/365",
       egyptOffice: "مكتب مصر وشمال إفريقيا",
-      egyptOfficeVal: "+20 122 785 1233",
+      egyptOfficeVal: contacts.egyptNumber,
       gulfRegion: "منسق منطقة الخليج، العراق والشرق الأوسط",
-      gulfRegionVal: "+20 122 785 1233 (واتساب المبيعات)",
+      gulfRegionVal: contacts.gulfNumber,
       emailLabel: "البريد الإلكتروني للعمليات الطبية",
-      emailVal: "operations@teleradglobal.com",
-      whatsappLabel: "محادثة واتساب الرسمية",
+      emailVal: contacts.email,
+      whatsappLabel: "محادثة واتساب رسمية",
       whatsappVal: "ابدأ محادثة فورية الآن",
       telegramLabel: "حساب تليجرام الرسمي",
-      telegramVal: "@TeleRadGlobalSupport",
+      telegramVal: contacts.telegram,
       facebookLabel: "صفحتنا الرسمية على فيسبوك",
-      facebookVal: "facebook.com/TeleRadGlobal",
+      facebookVal: contacts.facebook,
     },
     faqs: {
       sectionTitle: "الأسئلة الشائعة",

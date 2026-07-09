@@ -1,6 +1,5 @@
 import { Phone, Mail, BrainCircuit } from "lucide-react"
-import type { TranslationSet } from "@/lib/translations"
-import type { ContactsType } from "./MarketingPage"
+import type { TranslationSet, ContactsType } from "@/lib/translations"
 
 interface FooterProps {
   t: TranslationSet
@@ -34,7 +33,7 @@ export default function Footer({ t, isRtl, contacts }: FooterProps) {
             </p>
             <div className="flex gap-4 pt-2">
               <a
-                href={`tel:${contacts.telEg}`}
+                href={`tel:${contacts.egyptNumber}`}
                 className="transition-colors hover:text-white"
                 title="Call Operations"
               >

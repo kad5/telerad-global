@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { translations } from "@/lib/translations"
+import { translations, contacts } from "@/lib/translations"
 
 import Header from "./Header"
 import Hero from "./Hero"
@@ -16,22 +16,6 @@ import WhatsAppWidget from "./WhatsAppWidget"
 
 interface MarketingPageProps {
   lang: "ar" | "en"
-}
-
-const contacts = {
-  telEg: "+201227851233",
-  telAb: "+201227851233",
-  email: "",
-  telegram: "https://t.me/TeleRadGlobalSupport",
-  facebook: "https://facebook.com/TeleRadGlobal",
-}
-
-export interface ContactsType {
-  telEg: string
-  telAb: string
-  email: string
-  telegram: string
-  facebook: string
 }
 
 export default function MarketingPage({ lang }: MarketingPageProps) {

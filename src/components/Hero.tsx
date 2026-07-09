@@ -8,9 +8,8 @@ import {
   FileCheck,
   Award,
 } from "lucide-react"
-import type { TranslationSet } from "@/lib/translations"
+import type { TranslationSet, ContactsType } from "@/lib/translations"
 import { buildWhatsAppLink } from "@/lib/whatsapp"
-import type { ContactsType } from "./MarketingPage"
 
 interface HeroProps {
   t: TranslationSet
@@ -107,7 +106,7 @@ export default function Hero({ t, isRtl, contacts }: HeroProps) {
                   <span>{isRtl ? "واتساب" : "WhatsApp"}</span>
                 </a>
                 <a
-                  href={`tel:${contacts.telEg}`}
+                  href={`tel:${contacts.egyptNumber}`}
                   className="hover:bg-slate-850 inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-bold text-white transition-all sm:flex-none"
                 >
                   <Phone className="h-3.5 w-3.5" />
