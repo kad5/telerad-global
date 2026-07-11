@@ -145,7 +145,7 @@ export default function ContactInfoCards({
                     {t.contactInfo.facebookLabel}
                   </span>
                   <a
-                    href={contacts.facebook}
+                    href={contacts.facebookLink}
                     target="_blank"
                     referrerPolicy="no-referrer"
                     className="mt-0.5 inline-flex items-center gap-1 font-bold text-slate-900 hover:text-brand-600"
