@@ -70,14 +70,14 @@ export default function Header({ lang, t }: HeaderProps) {
 
         {/* Language Switcher and Primary Action */}
         <div className="flex items-center gap-3">
-          <Link
-            to={lang === "ar" ? "/en" : "/ar"}
+          <a
+            href={lang === "ar" ? "/en" : "/ar"}
             className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-brand-500 hover:text-brand-600"
             title="Switch Language"
           >
             <Languages className="h-4 w-4 text-brand-600" />
             <span>{lang === "ar" ? "English" : "العربية"}</span>
-          </Link>
+          </a>
 
           <a
             href="#contact"

@@ -1,6 +1,6 @@
 export const contacts = {
-  egyptNumber: "+201043015045",
-  gulfNumber: "+201043015045",
+  egyptNumber: "+2010 430 150 45",
+  gulfNumber: "+2010 430 150 45",
   email: "operations@teleradglobal.com",
   facebook: "facebook.com/TeleRadGlobal",
   telegram: "@TeleRadGlobalSupport",
