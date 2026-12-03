@@ -4,8 +4,8 @@
 
 # 1. Redirect all traffic from telerad-global.netlify.app to your custom domain
 [[redirects]]
-  from = "https://netlify.app*"
-  to = "https://teleradglobal.com"
+  from = "https://telerad-global.netlify.app/*"
+  to = "https://teleradglobal.com/:splat"
   status = 301
   force = true
 
