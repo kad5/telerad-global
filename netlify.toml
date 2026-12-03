@@ -1,3 +1,11 @@
 [build]
   command = "vite build"
   publish = "dist/client"
+
+# 1. Redirect all traffic from telerad-global.netlify.app to your custom domain
+[[redirects]]
+  from = "https://netlify.app*"
+  to = "https://teleradglobal.com"
+  status = 301
+  force = true
+
